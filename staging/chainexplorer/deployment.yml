@@ -1,9 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ChainExplorer-staging
+  name: chainexplorerdeployment
+  namespace: onchain
   labels:
-    app: chain-explorer-staging
+    app: chain-explorer
 spec:
   replicas: 2
   selector:
@@ -20,4 +21,33 @@ spec:
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
-
+          volumeMounts:
+            - name: env-file
+              readOnly: true
+              mountPath: "/chainexplorer/apps/backend/.env"
+              subPath: ".env"
+      volumes:
+        - name: env-file
+          secret:
+            secretName: onchain-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chain-explorer-service
+  namespace: onchain
+  labels:
+    app: chain-explorer-staging
+spec:
+  selector:
+    app: chain-explorer-staging
+  ports:
+    - name: httpfrontend
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
+    - name: httpbackend
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
