@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: chain-explorer-staging
-          image: akashbhardwaj24/chainexplorer:8e31b0a26a212f5b24b79e1e0f0709404a3a0fd1
+          image: akashbhardwaj24/chainexplorer:ebf4ee50d841ab41a38bef493d2dce9613954666
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
